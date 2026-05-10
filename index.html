@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EconoVoz — Periódico Digital de Economía</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a2342;
+    --navy-mid: #163561;
+    --blue: #1a56a0;
+    --blue-light: #2d7dd2;
+    --accent: #00a878;
+    --accent-dark: #007a58;
+    --gold: #c99a2e;
+    --white: #ffffff;
+    --off-white: #f8f6f1;
+    --cream: #f2ede3;
+    --gray-100: #eef0f4;
+    --gray-300: #c8cdd6;
+    --gray-500: #7a8394;
+    --gray-700: #3e4552;
+    --ink: #141820;
+    --serif: 'Playfair Display', Georgia, serif;
+    --serif-body: 'Source Serif 4', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--off-white);
+    color: var(--ink);
+    font-family: var(--serif-body);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--navy);
+    color: var(--gray-300);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 40px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .topbar span { opacity: .85; }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-300);
+    padding: 28px 40px 20px;
+    text-align: center;
+    position: relative;
+  }
+  .masthead-eyebrow {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-size: 82px;
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: -2px;
+    line-height: 1;
+  }
+  .masthead h1 span { color: var(--accent); }
+  .masthead-tagline {
+    font-family: var(--serif-body);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--gray-500);
+    margin-top: 6px;
+  }
+  .masthead-rule {
+    height: 3px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 50%, var(--accent) 100%);
+    margin: 20px 0 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 40px;
+    overflow-x: auto;
+  }
+  nav a {
+    color: var(--gray-300);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 13px 18px;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color .2s, border-color .2s;
+  }
+  nav a:hover, nav a.active { color: var(--white); border-color: var(--accent); }
+
+  /* ── HERO PORTADA ── */
+  .hero {
+    background: var(--navy);
+    color: var(--white);
+    padding: 64px 40px;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(26,86,160,.35) 0%, transparent 70%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.015) 0 1px, transparent 1px 60px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 60px);
+    pointer-events: none;
+  }
+  .hero-kicker {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+    margin-bottom: 18px;
+  }
+  .hero h2 {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -1px;
+    margin-bottom: 18px;
+  }
+  .hero-lead {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255,255,255,.78);
+    max-width: 520px;
+    margin-bottom: 24px;
+  }
+  .hero-meta {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: rgba(255,255,255,.5);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .hero-meta strong { color: var(--gold); }
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+  }
+  .chart-visual {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .chart-visual-title {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.5);
+    margin-bottom: 20px;
+  }
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 140px;
+  }
+  .bar-group { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; }
+  .bar {
+    width: 100%;
+    border-radius: 3px 3px 0 0;
+    transition: opacity .2s;
+  }
+  .bar-label { font-family: var(--sans); font-size: 10px; color: rgba(255,255,255,.45); text-align: center; }
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .stat-box {
+    background: rgba(255,255,255,.06);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+  }
+  .stat-num { font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--white); }
+  .stat-lbl { font-family: var(--sans); font-size: 10px; color: rgba(255,255,255,.45); margin-top: 2px; }
+
+  /* ── CONTENT WRAPPER ── */
+  .content-wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 32px 0 16px;
+    border-bottom: 2px solid var(--navy);
+    margin-bottom: 28px;
+  }
+  .section-header h2 {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+  .section-header-line { flex: 1; height: 1px; background: var(--gray-300); }
+  .section-badge {
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  /* ── PREAMBULO ── */
+  .preambulo {
+    background: var(--navy);
+    color: var(--white);
+    padding: 52px 60px;
+    border-radius: 12px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .preambulo::before {
+    content: '"';
+    position: absolute;
+    top: -20px; left: 30px;
+    font-family: var(--serif);
+    font-size: 200px;
+    color: rgba(255,255,255,.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .preambulo-tag {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .preambulo h2 {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 900;
+    margin-bottom: 22px;
+    line-height: 1.15;
+  }
+  .preambulo p {
+    font-size: 15.5px;
+    line-height: 1.78;
+    color: rgba(255,255,255,.82);
+    max-width: 700px;
+    margin-bottom: 16px;
+  }
+  .preambulo p:last-child { margin-bottom: 0; }
+  .preambulo-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+    margin-top: 30px;
+  }
+  .preambulo-card {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .preambulo-card-icon { font-size: 26px; margin-bottom: 10px; }
+  .preambulo-card h4 { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 6px; }
+  .preambulo-card p { font-size: 13px; color: rgba(255,255,255,.6); line-height: 1.55; margin: 0; }
+
+  /* ── NOTICIAS GRID ── */
+  .noticias-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 28px;
+    margin-bottom: 28px;
+  }
+  .noticias-col3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  /* ── ARTICLE CARD ── */
+  .article-card {
+    background: var(--white);
+    border: 1px solid var(--gray-300);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow .25s, transform .25s;
+  }
+  .article-card:hover { box-shadow: 0 12px 40px rgba(10,35,66,.1); transform: translateY(-2px); }
+
+  .article-card.featured { grid-row: span 2; }
+
+  .article-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* SVG placeholder images */
+  .art-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .art-placeholder svg { opacity: .35; }
+  .art-placeholder span { opacity: .5; }
+
+  .art-inflacion { background: linear-gradient(135deg,#1a56a0 0%,#0a2342 100%); color: white; }
+  .art-pib { background: linear-gradient(135deg,#00a878 0%,#004d38 100%); color: white; }
+  .art-desempleo { background: linear-gradient(135deg,#c99a2e 0%,#7a5a10 100%); color: white; }
+  .art-oferta { background: linear-gradient(135deg,#163561 0%,#2d7dd2 100%); color: white; }
+  .art-solidaria { background: linear-gradient(135deg,#007a58 0%,#00a878 100%); color: white; }
+  .art-calidad { background: linear-gradient(135deg,#0a2342 0%,#1a56a0 100%); color: white; }
+
+  .article-body { padding: 22px 24px 24px; flex: 1; display: flex; flex-direction: column; }
+
+  .article-section-tag {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .article-section-tag::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 2px;
+    background: var(--blue);
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+  .article-section-tag.green::before { background: var(--accent); }
+  .article-section-tag.green { color: var(--accent-dark); }
+  .article-section-tag.gold::before { background: var(--gold); }
+  .article-section-tag.gold { color: #8a6820; }
+
+  .article-card h3 {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.22;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .article-card.featured h3 { font-size: 28px; }
+  .article-card .subtitle {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--gray-500);
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+  .article-card p {
+    font-size: 14.5px;
+    line-height: 1.72;
+    color: var(--gray-700);
+    margin-bottom: 12px;
+  }
+  .article-card p:last-of-type { margin-bottom: 0; }
+
+  .article-divider {
+    height: 1px;
+    background: var(--gray-300);
+    margin: 16px 0;
+  }
+
+  .dato-destacado {
+    background: var(--gray-100);
+    border-left: 3px solid var(--blue);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 14px 0;
+  }
+  .dato-destacado.green { border-color: var(--accent); }
+  .dato-destacado.gold { border-color: var(--gold); }
+  .dato-destacado p { font-size: 13px; color: var(--gray-700); margin: 0; line-height: 1.5; }
+  .dato-destacado strong { color: var(--navy); }
+
+  .concepto-box {
+    background: var(--cream);
+    border: 1px solid rgba(10,35,66,.1);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .concepto-box h5 {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .concepto-box p { font-size: 13px; color: var(--gray-700); margin: 0; line-height: 1.55; }
+
+  .apa-ref {
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--gray-500);
+    border-top: 1px solid var(--gray-300);
+    padding-top: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+    line-height: 1.55;
+  }
+  .apa-ref strong { color: var(--gray-700); display: block; margin-bottom: 4px; }
+
+  /* ── MINI STATS BAR ── */
+  .stats-bar {
+    background: var(--navy);
+    color: var(--white);
+    padding: 20px 40px;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 1px;
+    margin-bottom: 0;
+  }
+  .stats-bar-item {
+    padding: 8px 24px;
+    border-right: 1px solid rgba(255,255,255,.1);
+    text-align: center;
+  }
+  .stats-bar-item:last-child { border-right: none; }
+  .stats-bar-num { font-family: var(--serif); font-size: 28px; font-weight: 700; color: var(--accent); }
+  .stats-bar-lbl { font-family: var(--sans); font-size: 11px; color: rgba(255,255,255,.5); margin-top: 2px; letter-spacing: .04em; }
+
+  /* ── DIVIDER ORNAMENT ── */
+  .ornament-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0 28px;
+  }
+  .ornament-divider::before, .ornament-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--gray-300);
+  }
+  .ornament-divider span {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--gray-300);
+  }
+
+  /* ── APRENDIZAJES ── */
+  .aprendizajes {
+    background: var(--navy);
+    color: var(--white);
+    padding: 56px 60px;
+    border-radius: 12px;
+    margin: 40px 0;
+  }
+  .aprendizajes-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 36px;
+  }
+  .aprendizajes h2 {
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.12;
+    margin-bottom: 10px;
+  }
+  .aprendizajes h2 em { font-style: normal; color: var(--accent); }
+  .aprendizajes-tag {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .aprendizajes p {
+    font-size: 15px;
+    line-height: 1.78;
+    color: rgba(255,255,255,.78);
+    margin-bottom: 14px;
+  }
+  .aprendizajes p:last-child { margin-bottom: 0; }
+  .aprendizajes-cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .aprendizaje-card {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .aprendizaje-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 700;
+    color: rgba(255,255,255,.12);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .aprendizaje-card h4 { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+  .aprendizaje-card p { font-size: 13px; color: rgba(255,255,255,.6); line-height: 1.55; margin: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,.45);
+    text-align: center;
+    padding: 36px 40px;
+    font-family: var(--sans);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  footer strong { color: rgba(255,255,255,.75); }
+
+  /* ── FULL ARTICLE PAGE LAYOUT ── */
+  .full-article {
+    background: var(--white);
+    border: 1px solid var(--gray-300);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .full-article .art-placeholder { aspect-ratio: 21/8; }
+  .full-article-body { padding: 32px 40px 36px; }
+  .full-article h3 {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1.13;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .full-article .subtitle { font-style: italic; color: var(--gray-500); font-size: 15px; margin-bottom: 20px; }
+  .full-article-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .full-article p { font-size: 15px; line-height: 1.78; color: var(--gray-700); margin-bottom: 14px; }
+  .full-article p:last-of-type { margin-bottom: 0; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .masthead h1 { font-size: 52px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .noticias-grid { grid-template-columns: 1fr; }
+    .noticias-col3 { grid-template-columns: 1fr; }
+    .preambulo-grid { grid-template-columns: 1fr; }
+    .full-article-columns { grid-template-columns: 1fr; }
+    .aprendizajes-top { grid-template-columns: 1fr; }
+    .aprendizajes-cards { grid-template-columns: 1fr 1fr; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    .content-wrap { padding: 0 20px; }
+    .topbar { padding: 8px 20px; font-size: 10px; }
+    nav { padding: 0 20px; }
+  }
+
+  @media print {
+    .topbar, nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>Edición Digital | Mayo 2025</span>
+  <span>📍 Colombia &amp; Mundo</span>
+  <span>Economía • Educación • Análisis</span>
+</div>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-eyebrow">Periódico Digital Universitario</div>
+  <h1>Econo<span>Voz</span></h1>
+  <div class="masthead-tagline">La economía explicada con claridad, rigor y visión contemporánea</div>
+  <div class="masthead-rule"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#portada" class="active">Portada</a>
+  <a href="#introduccion">Introducción</a>
+  <a href="#inflacion">Inflación</a>
+  <a href="#pib">PIB</a>
+  <a href="#desempleo">Desempleo</a>
+  <a href="#oferta">Oferta &amp; Demanda</a>
+  <a href="#solidaria">Ec. Solidaria</a>
+  <a href="#calidad">Calidad de Vida</a>
+  <a href="#aprendizajes">Aprendizajes</a>
+</nav>
+
+<!-- HERO / PORTADA -->
+<div id="portada" class="hero">
+  <div>
+    <div class="hero-kicker">Edición Especial · Trabajo Académico</div>
+    <h2>Economía: el motor que mueve nuestro mundo</h2>
+    <p class="hero-lead">
+      Un recorrido por los conceptos económicos fundamentales que impactan el día a día de millones de colombianos y ciudadanos del mundo. Comprender la economía es comprender la realidad que nos rodea.
+    </p>
+    <div class="hero-meta">
+      <span>Por: <strong>Marta</strong></span>
+      <span>•</span>
+      <span>Fecha: <strong>Mayo 2025</strong></span>
+      <span>•</span>
+      <span>6 artículos de análisis</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="chart-visual">
+      <div class="chart-visual-title">Indicadores Colombia 2024–2025</div>
+      <div class="bars">
+        <div class="bar-group">
+          <div class="bar" style="height:55%;background:#1a56a0;"></div>
+          <div class="bar-label">2020</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:62%;background:#1a56a0;"></div>
+          <div class="bar-label">2021</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:80%;background:#2d7dd2;"></div>
+          <div class="bar-label">2022</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:72%;background:#00a878;"></div>
+          <div class="bar-label">2023</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:76%;background:#00a878;"></div>
+          <div class="bar-label">2024</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:70%;background:#c99a2e;"></div>
+          <div class="bar-label">2025*</div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-num">5.2%</div>
+          <div class="stat-lbl">Inflación Dic. 2024</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">1.6%</div>
+          <div class="stat-lbl">Crecimiento PIB 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-bar-item">
+    <div class="stats-bar-num">5.2%</div>
+    <div class="stats-bar-lbl">Inflación Colombia 2024</div>
+  </div>
+  <div class="stats-bar-item">
+    <div class="stats-bar-num">9.3%</div>
+    <div class="stats-bar-lbl">Desempleo Nacional</div>
+  </div>
+  <div class="stats-bar-item">
+    <div class="stats-bar-num">1.6%</div>
+    <div class="stats-bar-lbl">Crecimiento PIB 2024</div>
+  </div>
+  <div class="stats-bar-item">
+    <div class="stats-bar-num">+1.400</div>
+    <div class="stats-bar-lbl">Cooperativas activas</div>
+  </div>
+</div>
+
+<!-- INTRODUCCIÓN -->
+<div class="content-wrap">
+  <div id="introduccion" class="section-header" style="margin-top:40px;">
+    <h2>Introducción</h2>
+    <div class="section-header-line"></div>
+    <span class="section-badge">Preámbulo Editorial</span>
+  </div>
+
+  <div class="preambulo">
+    <div class="preambulo-tag">¿Qué encontrarás en EconoVoz?</div>
+    <h2>La economía no es solo cosa de expertos: es la vida misma</h2>
+    <p>La economía es la ciencia social que estudia cómo los seres humanos, las empresas, los gobiernos y las sociedades administran sus recursos escasos para satisfacer necesidades ilimitadas. No es un concepto abstracto reservado para académicos o ministros de hacienda: está presente cada vez que compramos un pan, buscamos empleo, pagamos servicios o vemos subir el precio de la gasolina.</p>
+    <p>En este periódico digital académico, Marta —estudiante universitaria comprometida con el análisis crítico de la realidad— presenta seis reportajes de fondo sobre los conceptos económicos más relevantes de la actualidad colombiana y global. Cada artículo está escrito con rigor académico pero con lenguaje accesible, porque creemos que la educación económica es un derecho, no un privilegio.</p>
+    <p>Comprender la economía en el siglo XXI es indispensable: nos permite tomar mejores decisiones personales, ser ciudadanos más críticos y participar activamente en la construcción de un país más equitativo. En un mundo donde la inflación, el desempleo y la distribución de la riqueza afectan millones de vidas, el conocimiento económico es poder.</p>
+    <div class="preambulo-grid">
+      <div class="preambulo-card">
+        <div class="preambulo-card-icon">📊</div>
+        <h4>Análisis riguroso</h4>
+        <p>Datos reales de fuentes verificadas: DANE, Banco de la República, CEPAL y organismos internacionales.</p>
+      </div>
+      <div class="preambulo-card">
+        <div class="preambulo-card-icon">🇨🇴</div>
+        <h4>Contexto colombiano</h4>
+        <p>Cada tema está anclado en la realidad nacional, con ejemplos que afectan directamente a las familias colombianas.</p>
+      </div>
+      <div class="preambulo-card">
+        <div class="preambulo-card-icon">🎓</div>
+        <h4>Lenguaje académico</h4>
+        <p>Redacción clara y profesional, con bibliografía en formato APA y conceptos bien explicados.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTICIA 1: INFLACIÓN -->
+  <div id="inflacion" class="section-header">
+    <h2>Economía Nacional</h2>
+    <div class="section-header-line"></div>
+    <span class="section-badge">Artículo 1</span>
+  </div>
+
+  <div class="full-article">
+    <div class="art-placeholder art-inflacion">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="30" stroke="white" stroke-width="2"/>
+        <path d="M16 44 L28 28 L36 36 L48 20" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="48" cy="20" r="3" fill="white"/>
+        <path d="M32 14 L32 10 M32 54 L32 50" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <text x="50" y="56" fill="white" font-size="18" font-family="serif">$</text>
+      </svg>
+      <span>Inflación · Economía Doméstica</span>
+    </div>
+    <div class="full-article-body">
+      <div class="article-section-tag">Economía Nacional</div>
+      <h3>El bolsillo que encoge: cómo la inflación transforma la vida de las familias colombianas</h3>
+      <div class="subtitle">Cuando el dinero alcanza para menos sin que el salario haya cambiado, la inflación ya está en casa.</div>
+      <div class="full-article-columns">
+        <div>
+          <p>El mercado de los lunes en Bogotá, Medellín o Cali ya no es el mismo de hace tres años. Las familias colombianas llevan sus listas de compras con un lápiz en la mano, no para escribir, sino para tachar: el aceite se quedó fuera del presupuesto esta semana, el pollo se reemplazó por lentejas y las frutas se compraron en menor cantidad. Esta no es una anécdota aislada; es el retrato cotidiano de lo que los economistas llaman inflación.</p>
+          <div class="concepto-box">
+            <h5>📌 Concepto económico clave</h5>
+            <p><strong>Inflación</strong>: es el incremento generalizado y sostenido en el nivel de precios de los bienes y servicios de una economía durante un periodo determinado. Se mide a través del Índice de Precios al Consumidor (IPC), que rastrea el costo de una "canasta familiar" representativa.</p>
+          </div>
+          <p>Colombia cerró el año 2024 con una inflación del 5.2%, según el Departamento Administrativo Nacional de Estadística (DANE). Si bien este dato representa una mejora significativa frente al pico del 13.1% registrado en 2022 —el más alto en más de dos décadas—, sigue estando por encima de la meta del 3% establecida por el Banco de la República.</p>
+          <div class="dato-destacado">
+            <p>📈 <strong>Dato clave:</strong> La inflación de alimentos en Colombia alcanzó el 7.1% en 2024, afectando de forma desproporcionada a los hogares de menores ingresos, que destinan hasta el 40% de su salario a la compra de alimentos.</p>
+          </div>
+        </div>
+        <div>
+          <p>Los efectos de la inflación son múltiples y se distribuyen de forma desigual en la sociedad. Un trabajador que gana el salario mínimo colombiano ($1.300.000 en 2024) y observa que los precios suben un 5%, ve cómo su poder adquisitivo real se erosiona: puede comprar menos con el mismo dinero. Esto afecta especialmente a rubros como la alimentación, el transporte, la educación y los servicios públicos.</p>
+          <p>Las causas de la inflación en Colombia son variadas. Entre ellas destacan el alza en los precios de los combustibles que encarece el transporte de mercancías, los fenómenos climáticos como El Niño que afectan la producción agrícola, la depreciación del peso colombiano frente al dólar (que encarece las importaciones) y el efecto rezagado de las medidas de expansión monetaria adoptadas durante la pandemia de COVID-19.</p>
+          <div class="dato-destacado">
+            <p>💡 <strong>Ejemplo real:</strong> Un litro de aceite de cocina que costaba $4.000 pesos en 2021 llegó a costar $7.500 en 2023, un incremento del 87,5% en dos años, según seguimiento de precios de la ANDI.</p>
+          </div>
+          <p>El Banco de la República respondió con una de las políticas monetarias más agresivas de su historia: elevó la tasa de interés de referencia del 1.75% al 13.25% entre 2022 y 2023, para frenar la demanda y contener los precios. Este mecanismo funciona encareciendo el crédito, lo que reduce el consumo e inversión, desacelerando así la presión inflacionaria.</p>
+        </div>
+      </div>
+      <div class="article-divider"></div>
+      <div class="apa-ref">
+        <strong>📚 Bibliografía (APA 7ª edición):</strong>
+        Banco de la República de Colombia. (2024). <em>Informe de Política Monetaria</em>. https://www.banrep.gov.co · DANE. (2024). <em>Índice de Precios al Consumidor diciembre 2024</em>. https://www.dane.gov.co · Clavijo, S. (2023). <em>Inflación en Colombia: causas, efectos y perspectivas</em>. Revista de Economía Institucional, 25(48), 45–67. · FMI. (2024). <em>World Economic Outlook 2024</em>. International Monetary Fund.
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTICIA 2 & 3 en grid -->
+  <div id="pib" class="section-header">
+    <h2>Macroeconomía</h2>
+    <div class="section-header-line"></div>
+    <span class="section-badge">Artículo 2</span>
+  </div>
+
+  <div class="noticias-grid">
+    <div class="article-card">
+      <div class="art-placeholder art-pib">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="32" width="8" height="20" fill="white" opacity=".4"/>
+          <rect x="16" y="20" width="8" height="32" fill="white" opacity=".6"/>
+          <rect x="28" y="10" width="8" height="42" fill="white" opacity=".8"/>
+          <rect x="40" y="14" width="8" height="38" fill="white"/>
+          <path d="M4 30 C12 22, 20 14, 32 10 C40 8, 48 12, 48 14" stroke="white" stroke-width="2" stroke-dasharray="4 2" fill="none"/>
+        </svg>
+        <span>PIB · Crecimiento</span>
+      </div>
+      <div class="article-body">
+        <div class="article-section-tag green">Macroeconomía</div>
+        <h3>PIB: el termómetro de la salud económica que todo ciudadano debería conocer</h3>
+        <div class="subtitle">Más allá de los números: qué significa realmente que Colombia crezca un 1.6%</div>
+        <p>El Producto Interno Bruto (PIB) es la suma del valor de mercado de todos los bienes y servicios finales producidos en un país durante un periodo determinado, generalmente un año. Es, en términos simples, el "tamaño" de la economía de una nación.</p>
+        <div class="concepto-box">
+          <h5>📌 Definición académica</h5>
+          <p><strong>PIB</strong>: Valor total de la producción corriente de bienes y servicios finales dentro del territorio nacional en un periodo determinado (Samuelson & Nordhaus, 2010). Se calcula por tres métodos: gasto, ingreso y producción.</p>
+        </div>
+        <p>Colombia registró un crecimiento del PIB del 1.6% en 2024, según cifras preliminares del DANE. Si bien este porcentaje puede parecer modesto, significa que la economía produjo más riqueza que el año anterior. Los sectores que más impulsaron este crecimiento fueron los servicios financieros, la administración pública y el comercio al por menor.</p>
+        <div class="dato-destacado green">
+          <p>📊 <strong>Comparación regional:</strong> Mientras Colombia creció 1.6%, países como Perú lo hicieron al 2.8% y Chile al 2.3% en 2024. La meta del gobierno colombiano era superar el 2%.</p>
+        </div>
+        <p>El PIB per cápita —que divide el PIB total entre la población— es un indicador más preciso del bienestar promedio. Colombia tenía un PIB per cápita de aproximadamente $7.200 USD en 2024, lejos de países como Chile ($16.000) o Argentina ($12.000), lo que refleja desafíos estructurales en productividad y distribución del ingreso. Es fundamental entender que un PIB creciente no garantiza equidad: Colombia sigue siendo uno de los países con mayor desigualdad en América Latina, con un coeficiente Gini de 0.55.</p>
+        <div class="article-divider"></div>
+        <div class="apa-ref">
+          <strong>📚 Bibliografía (APA 7ª):</strong>
+          DANE. (2024). <em>Cuentas Nacionales – PIB Colombia 2024</em>. https://www.dane.gov.co · Samuelson, P., &amp; Nordhaus, W. (2010). <em>Economía</em> (19.ª ed.). McGraw-Hill. · CEPAL. (2024). <em>Panorama Económico y Social de América Latina</em>. Naciones Unidas.
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTICIA 3: DESEMPLEO -->
+    <div id="desempleo" class="article-card">
+      <div class="art-placeholder art-desempleo" style="aspect-ratio:16/9;">
+        <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="26" cy="16" r="10" stroke="white" stroke-width="2"/>
+          <path d="M10 42 C10 34, 17 28, 26 28 C35 28, 42 34, 42 42" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M38 26 L44 32 M44 26 L38 32" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>Desempleo Juvenil</span>
+      </div>
+      <div class="article-body">
+        <div class="article-section-tag gold">Mercado Laboral</div>
+        <h3>Jóvenes sin trabajo: la crisis del desempleo juvenil en Colombia</h3>
+        <div class="subtitle">El desempleo juvenil duplica la tasa nacional y representa uno de los mayores desafíos económicos del país</div>
+        <p>Daniela tiene 23 años, terminó su carrera técnica en sistemas y lleva ocho meses buscando empleo formal en Bogotá. Su historia no es excepcional: representa a miles de jóvenes colombianos que enfrentan una de las tasas de desempleo juvenil más altas de América Latina.</p>
+        <div class="concepto-box">
+          <h5>📌 Concepto clave</h5>
+          <p><strong>Desempleo juvenil</strong>: proporción de jóvenes entre 15 y 28 años que forman parte de la población económicamente activa pero no encuentran trabajo. Se distingue del desempleo estructural (falta de coincidencia entre habilidades y empleos) y friccional (tiempo de búsqueda entre empleos).</p>
+        </div>
+        <p>En el cuarto trimestre de 2024, la tasa de desempleo juvenil en Colombia fue del 19.8%, más del doble de la tasa nacional (9.3%). Entre mujeres jóvenes, el desempleo ascendió al 25.1%, reflejando una brecha de género significativa en el acceso al mercado laboral.</p>
+        <div class="dato-destacado gold">
+          <p>⚠️ <strong>Alarma:</strong> Colombia tiene cerca de 1.2 millones de jóvenes "ninis" —que ni estudian ni trabajan—, lo que representa una pérdida enorme de capital humano y potencial productivo nacional.</p>
+        </div>
+        <p>Las causas son múltiples: falta de experiencia laboral previa (el dilema del "se requieren 2 años de experiencia para el primer empleo"), precariedad de la formación técnica, informalidad laboral estructural y barreras geográficas. Programas como <em>Jóvenes en Acción</em> y <em>Mi Primer Empleo</em> buscan reducir este fenómeno, aunque con alcance limitado frente a la magnitud del problema.</p>
+        <div class="article-divider"></div>
+        <div class="apa-ref">
+          <strong>📚 Bibliografía (APA 7ª):</strong>
+          DANE. (2024). <em>Gran Encuesta Integrada de Hogares Q4 2024</em>. https://www.dane.gov.co · OIT. (2024). <em>World Employment and Social Outlook: Trends 2024</em>. International Labour Organization. · DNP. (2023). <em>Política Nacional de Empleo Juvenil</em>. Departamento Nacional de Planeación.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTICIA 4: OFERTA Y DEMANDA -->
+  <div id="oferta" class="section-header">
+    <h2>Fundamentos Económicos</h2>
+    <div class="section-header-line"></div>
+    <span class="section-badge">Artículo 4</span>
+  </div>
+
+  <div class="full-article">
+    <div class="art-placeholder art-oferta">
+      <svg width="70" height="56" viewBox="0 0 70 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 48 L62 8" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+        <path d="M8 8 L62 48" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+        <circle cx="35" cy="28" r="5" fill="white"/>
+        <text x="10" y="14" fill="white" font-size="11" font-family="sans-serif" opacity=".7">Oferta</text>
+        <text x="40" y="52" fill="white" font-size="11" font-family="sans-serif" opacity=".7">Demanda</text>
+        <text x="38" y="24" fill="white" font-size="10" font-family="sans-serif">Eq.</text>
+      </svg>
+      <span>Oferta &amp; Demanda · Mercados</span>
+    </div>
+    <div class="full-article-body">
+      <div class="article-section-tag">Teoría Económica</div>
+      <h3>Oferta y demanda: las dos fuerzas invisibles que fijan el precio de todo lo que compramos</h3>
+      <div class="subtitle">Desde el precio del aguacate hasta el costo de los apartamentos: la ley del mercado explicada con ejemplos reales.</div>
+      <div class="full-article-columns">
+        <div>
+          <p>Pocas semanas después de que un aguacate hass se vendiera a $1.000 pesos en las plazas de mercado de Bogotá, el mismo producto alcanzó los $4.500. No hubo escándalo ni acuerdo entre vendedores: simplemente las lluvias en el Eje Cafetero dañaron parte de la cosecha, reduciendo la oferta disponible mientras la demanda seguía constante. El mercado, con su lógica propia, ajustó el precio.</p>
+          <div class="concepto-box">
+            <h5>📌 Conceptos fundamentales</h5>
+            <p><strong>Oferta</strong>: cantidad de bienes o servicios que los productores están dispuestos y son capaces de ofrecer al mercado a distintos niveles de precio. <strong>Demanda</strong>: cantidad de bienes o servicios que los consumidores desean y pueden adquirir a distintos precios. <strong>Equilibrio</strong>: punto donde la cantidad ofertada iguala a la demandada, determinando el precio de mercado (Marshall, 1890).</p>
+          </div>
+          <p>La ley de la oferta establece que, a mayor precio, mayor cantidad ofrecida (los productores se incentivan). La ley de la demanda, por su parte, indica que a mayor precio, menor cantidad demandada (los consumidores buscan alternativas o prescinden del bien). La intersección de estas dos fuerzas determina el precio de equilibrio.</p>
+        </div>
+        <div>
+          <div class="dato-destacado">
+            <p>🥑 <strong>Caso Colombia:</strong> El precio del aguacate Hass pasó de $1.200/kg en enero de 2024 a $5.800/kg en agosto del mismo año, debido a la combinación de menor producción nacional (oferta cae) y mayor exportación a Europa y EE.UU. (demanda externa sube). Precio de equilibrio local: presión al alza.</p>
+          </div>
+          <p>Ejemplos del principio de oferta y demanda están presentes en todos los aspectos de la economía colombiana: el precio de las habitaciones en Chapinero sube porque la demanda de arrendamiento creció (más estudiantes universitarios) mientras la oferta de inmuebles no aumentó al mismo ritmo. El valor del dólar frente al peso fluctúa según cuántos dólares ingresan al país (exportaciones, inversión extranjera) versus cuántos se demandan para pagar importaciones y deuda.</p>
+          <p>Los gobiernos intervienen en este mecanismo a través de controles de precios (pisos o techos), subsidios y regulaciones. Colombia, por ejemplo, regula el precio de los medicamentos esenciales y controla las tarifas de los servicios públicos, limitando la libre operación del mercado en sectores considerados estratégicos para la equidad social.</p>
+          <div class="dato-destacado">
+            <p>🏠 <strong>Mercado inmobiliario:</strong> En Medellín, la demanda de vivienda en El Poblado superó la oferta disponible entre 2022 y 2024, elevando el precio por metro cuadrado de $8 a $12 millones, según Camacol.</p>
+          </div>
+        </div>
+      </div>
+      <div class="article-divider"></div>
+      <div class="apa-ref">
+        <strong>📚 Bibliografía (APA 7ª):</strong>
+        Marshall, A. (1890). <em>Principles of Economics</em>. Macmillan. · Mankiw, N. G. (2021). <em>Principios de Economía</em> (8.ª ed.). Cengage Learning. · Camacol. (2024). <em>Informe del Sector Vivienda Colombia 2024</em>. Cámara Colombiana de la Construcción. · Agronet. (2024). <em>Estadísticas de precios de productos agrícolas Colombia</em>. Ministerio de Agricultura.
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTICIAS 5 y 6 en columnas -->
+  <div class="noticias-col3" style="grid-template-columns: 1fr 1fr; margin-top: 0;">
+
+    <!-- NOTICIA 5: ECONOMÍA SOLIDARIA -->
+    <div id="solidaria" class="article-card">
+      <div class="art-placeholder art-solidaria" style="aspect-ratio:16/10;">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="22" r="8" stroke="white" stroke-width="2"/>
+          <circle cx="38" cy="22" r="8" stroke="white" stroke-width="2"/>
+          <circle cx="28" cy="38" r="8" stroke="white" stroke-width="2"/>
+          <path d="M18 22 L38 22 M22 28 L28 38 M34 28 L28 38" stroke="white" stroke-width="1.5" stroke-dasharray="3 2"/>
+        </svg>
+        <span>Economía Solidaria · Cooperativas</span>
+      </div>
+      <div class="article-body">
+        <div class="article-section-tag green">Economía Solidaria</div>
+        <h3>Juntos somos más: el auge de las cooperativas y la economía solidaria en Colombia</h3>
+        <div class="subtitle">Un modelo económico alternativo que pone las personas por encima del capital</div>
+        <p>En el municipio de Sabaneta, Antioquia, 340 trabajadoras de confecciones se unieron para crear una cooperativa de trabajo asociado. Hoy, tres años después, generan sus propios empleos, deciden colectivamente sus salarios y distribuyen los excedentes entre todas las socias. Este es el rostro humano de la economía solidaria.</p>
+        <div class="concepto-box">
+          <h5>📌 Definición académica</h5>
+          <p><strong>Economía solidaria</strong>: conjunto de iniciativas económicas que priorizan el bienestar de las personas y la comunidad sobre la acumulación de capital, basadas en principios de solidaridad, cooperación, autogestión y responsabilidad social. Incluye cooperativas, fondos de empleados, asociaciones mutuales y empresas comunitarias.</p>
+        </div>
+        <p>Colombia cuenta con más de 1.400 cooperativas activas que emplean directamente a cerca de 300.000 personas, según la Superintendencia de la Economía Solidaria. El sector cooperativo colombiano maneja activos superiores a los 45 billones de pesos y tiene presencia en sectores tan diversos como el financiero (Coopcentral, Confiar), el agropecuario y la educación.</p>
+        <div class="dato-destacado green">
+          <p>🌿 <strong>Caso destacado:</strong> Cooperativa Lechera de Antioquia (Colanta) factura más de $2 billones de pesos anuales y es propiedad de 10.000 productores lecheros asociados. Es la cooperativa más grande de Colombia y una de las mayores de América Latina.</p>
+        </div>
+        <p>La economía solidaria no pretende reemplazar al mercado convencional, sino complementarlo con lógicas donde la ganancia se distribuye equitativamente, las decisiones son democráticas (un socio, un voto) y el objetivo central es el bienestar colectivo. En un contexto de alta desigualdad como Colombia, este modelo ofrece una alternativa viable y probada para la inclusión económica de sectores históricamente marginados.</p>
+        <p>La Ley 454 de 1998, que regula la economía solidaria en Colombia, establece los principios y estructura del sector, reconociendo su papel fundamental en el desarrollo socioeconómico del país y su capacidad para generar empleo digno y estable.</p>
+        <div class="article-divider"></div>
+        <div class="apa-ref">
+          <strong>📚 Bibliografía (APA 7ª):</strong>
+          Supersolidaria. (2024). <em>Informe del Sector Solidario Colombia 2024</em>. Superintendencia de la Economía Solidaria. · Coraggio, J. L. (2021). <em>Economía social y solidaria: el trabajo antes que el capital</em>. Editorial FLACSO. · Congreso de Colombia. (1998). <em>Ley 454 de 1998: Marco conceptual de la Economía Solidaria</em>. · Colanta. (2024). <em>Informe de Gestión 2023–2024</em>. https://www.colanta.com.co
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTICIA 6: CALIDAD DE VIDA -->
+    <div id="calidad" class="article-card">
+      <div class="art-placeholder art-calidad" style="aspect-ratio:16/10;">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M28 8 L32 20 L44 20 L34 28 L38 40 L28 32 L18 40 L22 28 L12 20 L24 20 Z" stroke="white" stroke-width="2" fill="none"/>
+          <circle cx="28" cy="46" r="4" fill="white" opacity=".4"/>
+          <circle cx="28" cy="28" r="6" fill="white" opacity=".15" stroke="white" stroke-width="1"/>
+        </svg>
+        <span>Crecimiento · Bienestar</span>
+      </div>
+      <div class="article-body">
+        <div class="article-section-tag">Desarrollo Humano</div>
+        <h3>¿Crecer para qué? El crecimiento económico y su impacto real en la calidad de vida</h3>
+        <div class="subtitle">El PIB crece, pero ¿mejora la vida de todos? La relación entre riqueza nacional y bienestar humano</div>
+        <p>China creció económicamente al 10% anual durante décadas y sacó a 800 millones de personas de la pobreza. Colombia lleva años creciendo modestamente y la pobreza monetaria aún afecta al 33% de la población. El crecimiento económico es necesario, pero no suficiente: la forma en que se distribuye determina su impacto real en la calidad de vida.</p>
+        <div class="concepto-box">
+          <h5>📌 Conceptos interrelacionados</h5>
+          <p><strong>Crecimiento económico</strong>: aumento en la producción de bienes y servicios de una economía a lo largo del tiempo. <strong>Calidad de vida</strong>: medida multidimensional del bienestar humano que incluye salud, educación, acceso a servicios, seguridad y libertades (Sen, 1999). El <strong>Índice de Desarrollo Humano (IDH)</strong> del PNUD combina ingreso, esperanza de vida y educación para medir el desarrollo real.</p>
+        </div>
+        <p>Colombia tiene un IDH de 0.752 en 2023, ubicándose en la categoría de desarrollo humano alto. Sin embargo, este promedio oculta profundas disparidades regionales: mientras Bogotá tiene indicadores comparables a países de ingreso medio-alto, departamentos como Chocó o La Guajira presentan niveles de pobreza extrema superiores al 50%.</p>
+        <div class="dato-destacado">
+          <p>📉 <strong>Paradoja colombiana:</strong> Colombia creció económicamente en casi todos los años de la última década, pero el índice de Gini —que mide desigualdad, donde 0 es igualdad perfecta y 1 es desigualdad total— se ha mantenido alrededor de 0.55, uno de los más altos de América Latina.</p>
+        </div>
+        <p>El crecimiento económico mejora la calidad de vida cuando va acompañado de políticas redistributivas efectivas: educación pública de calidad, sistemas de salud universales, infraestructura en zonas rurales y protección social. Países como Uruguay y Costa Rica, con crecimientos moderados pero alta inversión social, superan a Colombia en indicadores de bienestar humano pese a tener PIBs similares.</p>
+        <p>La economía del bienestar, desarrollada por Amartya Sen, propone medir el progreso no por el PIB sino por las capacidades reales que tienen las personas para llevar una vida digna: acceso a educación, salud, alimentación, participación política y libertad. Este enfoque ha influido el diseño de políticas públicas en Colombia, aunque su implementación aún es parcial.</p>
+        <div class="article-divider"></div>
+        <div class="apa-ref">
+          <strong>📚 Bibliografía (APA 7ª):</strong>
+          Sen, A. (1999). <em>Development as Freedom</em>. Oxford University Press. · PNUD. (2023). <em>Informe de Desarrollo Humano 2023–2024: Romper el callejón sin salida</em>. Programa de las Naciones Unidas para el Desarrollo. · DNP. (2024). <em>Pobreza monetaria en Colombia 2024</em>. Departamento Nacional de Planeación. · Banco Mundial. (2024). <em>Colombia: Country Overview</em>. https://www.worldbank.org
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEPARADOR -->
+  <div class="ornament-divider"><span>✦</span></div>
+
+  <!-- APRENDIZAJES FINALES -->
+  <div id="aprendizajes" class="aprendizajes">
+    <div class="aprendizajes-top">
+      <div>
+        <div class="aprendizajes-tag">Página Final · Reflexión Académica</div>
+        <h2>Aprendizajes <em>obtenidos</em></h2>
+        <p>La elaboración de EconoVoz fue mucho más que un ejercicio académico: fue un proceso de descubrimiento que transformó mi forma de entender el mundo que me rodea. Cada noticia investigada abrió una ventana hacia realidades que, aunque cotidianas, raramente comprendemos en su dimensión económica.</p>
+        <p>Descubrí que la economía no vive solo en los libros de texto o en las páginas financieras de los diarios. Vive en la plaza de mercado cuando el precio del tomate sube, en la empresa que cierra porque el crédito se encareció, en el joven que no consigue su primer empleo pese a estar bien preparado.</p>
+        <p>Este periódico me enseñó que comprender los conceptos económicos fundamentales —inflación, PIB, desempleo, oferta y demanda, economía solidaria y desarrollo humano— no es un lujo intelectual: es una necesidad ciudadana. Un pueblo que entiende su economía puede exigir mejores políticas, tomar decisiones más informadas y participar activamente en la construcción de un futuro más equitativo.</p>
+        <p>Como colombiano y como estudiante, reconozco la urgencia de democratizar el conocimiento económico. La brecha entre quienes entienden cómo funciona el sistema y quienes simplemente lo padecen es, en sí misma, una forma de desigualdad que debemos combatir desde la educación.</p>
+      </div>
+      <div>
+        <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:28px;">
+          <div style="font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Reflexión Personal</div>
+          <p style="font-family:var(--serif-body);font-style:italic;font-size:17px;line-height:1.65;color:rgba(255,255,255,.85);margin-bottom:0;">
+            "La economía es demasiado importante para dejarla solo en manos de los economistas. Cada ciudadano merece entender las fuerzas que moldean su calidad de vida, sus oportunidades y el futuro de su comunidad. Ese entendimiento comienza con la educación y se consolida en el compromiso cívico."
+          </p>
+          <div style="margin-top:16px;font-family:var(--sans);font-size:12px;color:rgba(255,255,255,.45);">— Marta, autora de EconoVoz</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aprendizajes-cards">
+      <div class="aprendizaje-card">
+        <div class="aprendizaje-num">01</div>
+        <h4>La economía es interdependiente</h4>
+        <p>Aprendí que ningún fenómeno económico existe de forma aislada. La inflación afecta el desempleo, que afecta la demanda, que afecta el PIB. Todo está conectado en un sistema complejo y dinámico.</p>
+      </div>
+      <div class="aprendizaje-card">
+        <div class="aprendizaje-num">02</div>
+        <h4>Los datos son la brújula</h4>
+        <p>Trabajar con estadísticas del DANE, el Banco de la República y organismos internacionales me enseñó a valorar los datos verificados y a desconfiar de las afirmaciones económicas sin respaldo empírico.</p>
+      </div>
+      <div class="aprendizaje-card">
+        <div class="aprendizaje-num">03</div>
+        <h4>La economía tiene rostro humano</h4>
+        <p>Detrás de cada porcentaje hay millones de historias. Un 1% de desempleo adicional significa cientos de miles de familias colombianas sin ingreso. Los números son personas.</p>
+      </div>
+      <div class="aprendizaje-card">
+        <div class="aprendizaje-num">04</div>
+        <h4>Existen modelos alternativos</h4>
+        <p>La economía solidaria me demostró que el mercado convencional no es la única forma de organizar la producción y distribución. La cooperación puede ser tan eficiente como la competencia.</p>
+      </div>
+      <div class="aprendizaje-card">
+        <div class="aprendizaje-num">05</div>
+        <h4>El crecimiento no es suficiente</h4>
+        <p>Un PIB en ascenso no garantiza bienestar si la riqueza se concentra en pocas manos. El desarrollo humano real requiere equidad, no solo crecimiento.</p>
+      </div>
+      <div class="aprendizaje-card">
+        <div class="aprendizaje-num">06</div>
+        <h4>La educación económica es poder</h4>
+        <p>Este trabajo reforzó mi convicción de que la alfabetización económica es fundamental para la ciudadanía activa. Entender la economía nos permite ser agentes del cambio, no solo espectadores.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content-wrap -->
+
+<!-- FOOTER -->
+<footer>
+  <div style="font-family:var(--serif);font-size:22px;font-weight:700;color:rgba(255,255,255,.85);margin-bottom:8px;">EconoVoz</div>
+  <div>Periódico Digital de Economía · Trabajo Académico Universitario</div>
+  <div style="margin-top:8px;"><strong>Autor:</strong> Marta &nbsp;·&nbsp; <strong>Edición:</strong> Mayo 2025 &nbsp;·&nbsp; <strong>Área:</strong> Economía y Ciencias Sociales</div>
+  <div style="margin-top:12px;border-top:1px solid rgba(255,255,255,.1);padding-top:12px;font-size:11px;">
+    Fuentes: DANE · Banco de la República · CEPAL · OIT · PNUD · Banco Mundial · Supersolidaria<br>
+    Contenido elaborado con fines académicos y educativos. Todos los datos citados corresponden a publicaciones oficiales verificadas.
+  </div>
+</footer>
+
+</body>
+</html>
